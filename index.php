@@ -92,15 +92,43 @@ if (empty($homeAchCardsList)) {
         [
             'image'     => '',
             'icon'      => '🥇',
-            'badge_id'  => 'JUARA 1',
-            'badge_en'  => '1ST PLACE',
-            'year'      => '2023',
-            'issuer_id' => 'Olimpiade Sains Indonesia',
-            'issuer_en' => 'National Science Olympiad',
-            'title_id'  => 'Kompetisi Fisika Nasional',
-            'title_en'  => 'National Physics Competition',
-            'desc_id'   => 'Meraih medali emas tingkat nasional melalui analisis mendalam teori fisika.',
-            'desc_en'   => 'Secured national gold medal through analytical mastery of physics.',
+            'badge_id'  => 'MEDALI EMAS',
+            'badge_en'  => 'GOLD MEDAL',
+            'year'      => '2024',
+            'issuer_id' => 'BRAINDICATOR INDONESIA (ONSK)',
+            'issuer_en' => 'BRAINDICATOR INDONESIA (ONSK)',
+            'title_id'  => 'Olimpiade Sains dan Kedokteran Nasional (ONSK) - Fisika',
+            'title_en'  => 'National Science and Medicine Olympiad (ONSK) - Physics',
+            'desc_id'   => 'Meraih Medali Emas dengan predikat A+ pada kompetisi Fisika tingkat nasional.',
+            'desc_en'   => 'Awarded a Gold Medal with an A+ predicate in the national-level Physics competition.',
+            'link'      => ''
+        ],
+        [
+            'image'     => '',
+            'icon'      => '🥉',
+            'badge_id'  => 'MEDALI PERUNGGU',
+            'badge_en'  => 'BRONZE MEDAL',
+            'year'      => '2024',
+            'issuer_id' => 'BRAINDICATOR INDONESIA (ONSK)',
+            'issuer_en' => 'BRAINDICATOR INDONESIA (ONSK)',
+            'title_id'  => 'Olimpiade Sains dan Kedokteran Nasional (ONSK) - Kimia',
+            'title_en'  => 'National Science and Medicine Olympiad (ONSK) - Chemistry',
+            'desc_id'   => 'Meraih Medali Perunggu dengan predikat B+ pada kompetisi Kimia tingkat nasional.',
+            'desc_en'   => 'Awarded a Bronze Medal with a B+ predicate in the national-level Chemistry competition.',
+            'link'      => ''
+        ],
+        [
+            'image'     => '',
+            'icon'      => '🥉',
+            'badge_id'  => 'MEDALI PERUNGGU',
+            'badge_en'  => 'BRONZE MEDAL',
+            'year'      => '2024',
+            'issuer_id' => 'YAPRESINDO (OPSI)',
+            'issuer_en' => 'YAPRESINDO (OPSI)',
+            'title_id'  => 'Olimpiade Sains Siswa Indonesia (OPSI) - Informatika',
+            'title_en'  => 'Indonesian Student Science Olympiad (OPSI) - Informatics',
+            'desc_id'   => 'Meraih Medali Perunggu dengan predikat B+ pada kompetisi Informatika tingkat nasional.',
+            'desc_en'   => 'Awarded a Bronze Medal with a B+ predicate in the national-level Informatics competition.',
             'link'      => ''
         ],
         [
@@ -109,44 +137,60 @@ if (empty($homeAchCardsList)) {
             'badge_id'  => 'MEDALI PERUNGGU',
             'badge_en'  => 'BRONZE MEDAL',
             'year'      => '2023',
-            'issuer_id' => 'Kompetisi Sains Nasional',
-            'issuer_en' => 'National Science Competition',
-            'title_id'  => 'Kompetisi Matematika Nasional',
-            'title_en'  => 'National Mathematics Competition',
-            'desc_id'   => 'Memperoleh medali perunggu melalui penalaran matematika logis tingkat nasional.',
-            'desc_en'   => 'Awarded bronze medal through rigorous mathematical reasoning.',
-            'link'      => ''
-        ],
-        [
-            'image'     => '',
-            'icon'      => '☕',
-            'badge_id'  => 'SERTIFIKASI RESMI',
-            'badge_en'  => 'OFFICIAL CERTIFICATE',
-            'year'      => '2024',
-            'issuer_id' => 'Oracle Academy / Coursera',
-            'issuer_en' => 'Oracle Academy / Coursera',
-            'title_id'  => 'Java Programming Masterclass',
-            'title_en'  => 'Java Programming Masterclass',
-            'desc_id'   => 'Menyelesaikan modul OOP, struktur data, dan aplikasi desktop Java.',
-            'desc_en'   => 'Mastered OOP, data structures, and practical desktop Java development.',
-            'link'      => ''
-        ],
-        [
-            'image'     => '',
-            'icon'      => '🌐',
-            'badge_id'  => 'WORKSHOP INTENSIF',
-            'badge_en'  => 'INTENSIVE WORKSHOP',
-            'year'      => '2025',
-            'issuer_id' => 'Tech Academy',
-            'issuer_en' => 'Tech Academy',
-            'title_id'  => 'Full-Stack Web Development',
-            'title_en'  => 'Full-Stack Web Development',
-            'desc_id'   => 'Pengembangan aplikasi web modern end-to-end dengan database dan RESTful API.',
-            'desc_en'   => 'End-to-end full-stack web application development integrating databases.',
+            'issuer_id' => 'LEMBAGA KOMPETISI NASIONAL (LKN)',
+            'issuer_en' => 'LEMBAGA KOMPETISI NASIONAL (LKN)',
+            'title_id'  => 'Olimpiade Sains Nasional - Matematika',
+            'title_en'  => 'National Science Olympiad - Mathematics',
+            'desc_id'   => 'Peraih Medali Perunggu Tingkat Nasional pada Olimpiade Sains bidang Matematika.',
+            'desc_en'   => 'National Bronze Medalist in the Science Olympiad for Mathematics.',
             'link'      => ''
         ]
     ];
 }
+
+$homeJourneyList = [
+    [
+        'year'     => '2024',
+        'title'    => '🌱 Menemukan Dunia Pemrograman',
+        'desc'     => 'Perjalanan saya dimulai dengan mempelajari dasar-dasar pemrograman menggunakan C, C++, dan Python. Pada tahap ini saya mengembangkan kemampuan berpikir logis dan fondasi ilmu komputer.',
+        'takeaway' => 'Setiap ahli memulai dari dasar.'
+    ],
+    [
+        'year'     => '2025',
+        'title'    => '🚀 Membangun Pengetahuan Melalui Proyek',
+        'desc'     => 'Setelah memahami dasar-dasarnya, saya mulai menerapkan pengetahuan dengan mengembangkan proyek nyata seperti UI/UX dan Sistem Manajemen Perpustakaan.',
+        'takeaway' => 'Belajar menjadi lebih bermakna ketika diterapkan melalui proyek nyata.'
+    ],
+    [
+        'year'     => '2026',
+        'title'    => '💡 Menciptakan Solusi Dunia Nyata',
+        'desc'     => 'Fase akselerasi di mana saya mengembangkan sistem yang lebih kompleks, website pribadi, aplikasi e-commerce, hingga proyek untuk klien nyata.',
+        'takeaway' => 'Pertumbuhan yang sesungguhnya dimulai ketika kita mampu menyelesaikan masalah nyata bagi orang lain.'
+    ]
+];
+
+$homeEducationList = [
+    [
+        'key'   => 'sd',
+        'title' => 'Sekolah Dasar',
+        'desc'  => 'SD Methodist 5 Medan & SD Bintang Laut'
+    ],
+    [
+        'key'   => 'smp',
+        'title' => 'Sekolah Menengah Pertama',
+        'desc'  => 'SMP Swasta Bintang Laut, Nias Selatan'
+    ],
+    [
+        'key'   => 'sma',
+        'title' => 'Sekolah Menengah Atas',
+        'desc'  => 'SMA Negeri 1 Teluk Dalam · Peraih Medali Olimpiade Sains'
+    ],
+    [
+        'key'   => 'univ',
+        'title' => 'Perguruan Tinggi',
+        'desc'  => 'UPN "Veteran" Jawa Timur · Sarjana Informatika'
+    ]
+];
 
 $customSecPath = __DIR__ . '/data/custom_sections.json';
 $customSections = file_exists($customSecPath) ? json_decode(file_get_contents($customSecPath), true) : [];
@@ -360,96 +404,60 @@ include 'partials/header.php';
 </section>
 
 <section class="reveal" id="journey">
-    <p class="eyebrow" data-i18n="index.journey.eyebrow">Perjalanan Saya</p>
-    <h2 class="section-heading" data-i18n="index.journey.title">Perjalanan Pertumbuhan Saya</h2>
+    <p class="eyebrow" data-i18n="index.journey.eyebrow"><?= htmlspecialchars(homeI18n('index.journey.eyebrow', 'Perjalanan Saya', $homeDbId)) ?></p>
+    <h2 class="section-heading" data-i18n="index.journey.title"><?= htmlspecialchars(homeI18n('index.journey.title', 'Perjalanan Pertumbuhan Saya', $homeDbId)) ?></h2>
 
     <div class="grid gap-lg">
-        <div class="card">
-            <span class="card-year">2024</span>
-            <h3 data-i18n="index.journey.2024.title">🌱 Menemukan Dunia Pemrograman</h3>
-            <p data-i18n="index.journey.2024.desc">
-                Perjalanan saya dimulai dengan mempelajari dasar-dasar pemrograman menggunakan C, C++, dan Python. Pada tahap ini saya mengembangkan kemampuan berpikir logis dan fondasi ilmu komputer.
-            </p>
-            <div class="takeaway">
-                <strong data-i18n="index.journey.takeaway">Pelajaran Utama:</strong>
-                <span data-i18n="index.journey.2024.takeaway">Setiap ahli memulai dari dasar.</span>
+        <?php foreach ($homeJourneyList as $jItem):
+            $yr = $jItem['year'];
+        ?>
+            <div class="card">
+                <span class="card-year"><?= htmlspecialchars($yr) ?></span>
+                <h3 data-i18n="index.journey.<?= $yr ?>.title"><?= htmlspecialchars(homeI18n("index.journey.{$yr}.title", $jItem['title'], $homeDbId)) ?></h3>
+                <p data-i18n="index.journey.<?= $yr ?>.desc">
+                    <?= htmlspecialchars(homeI18n("index.journey.{$yr}.desc", $jItem['desc'], $homeDbId)) ?>
+                </p>
+                <div class="takeaway">
+                    <strong data-i18n="index.journey.takeaway"><?= htmlspecialchars(homeI18n('index.journey.takeaway', 'Pelajaran Utama:', $homeDbId)) ?></strong>
+                    <span data-i18n="index.journey.<?= $yr ?>.takeaway"><?= htmlspecialchars(homeI18n("index.journey.{$yr}.takeaway", $jItem['takeaway'], $homeDbId)) ?></span>
+                </div>
             </div>
-        </div>
-
-        <div class="card">
-            <span class="card-year">2025</span>
-            <h3 data-i18n="index.journey.2025.title">🚀 Membangun Pengetahuan Melalui Proyek</h3>
-            <p data-i18n="index.journey.2025.desc">
-                Setelah memahami dasar-dasarnya, saya mulai menerapkan pengetahuan dengan mengembangkan proyek nyata seperti UI/UX dan Sistem Manajemen Perpustakaan.
-            </p>
-            <div class="takeaway">
-                <strong data-i18n="index.journey.takeaway">Pelajaran Utama:</strong>
-                <span data-i18n="index.journey.2025.takeaway">Belajar menjadi lebih bermakna ketika diterapkan melalui proyek nyata.</span>
-            </div>
-        </div>
-
-        <div class="card">
-            <span class="card-year">2026</span>
-            <h3 data-i18n="index.journey.2026.title">💡 Menciptakan Solusi Dunia Nyata</h3>
-            <p data-i18n="index.journey.2026.desc">
-                Fase akselerasi di mana saya mengembangkan sistem yang lebih kompleks, website pribadi, aplikasi e-commerce, hingga proyek untuk klien nyata.
-            </p>
-            <div class="takeaway">
-                <strong data-i18n="index.journey.takeaway">Pelajaran Utama:</strong>
-                <span data-i18n="index.journey.2026.takeaway">Pertumbuhan yang sesungguhnya dimulai ketika kita mampu menyelesaikan masalah nyata bagi orang lain.</span>
-            </div>
-        </div>
+        <?php endforeach; ?>
     </div>
 
     <a href="journey.php" class="btn outline" style="margin-top:24px; display:inline-block;" data-i18n="index.journey.button">
-        Jelajahi Perjalanan Saya →
+        <?= htmlspecialchars(homeI18n('index.journey.button', 'Jelajahi Perjalanan Saya →', $homeDbId)) ?>
     </a>
 </section>
 
 <section class="reveal">
-    <p class="eyebrow" data-i18n="index.edu.eyebrow">Jejak Akademik</p>
-    <h2 class="section-heading" data-i18n="index.edu.title">Pendidikan</h2>
-    <p data-i18n="index.edu.desc">Membangun fondasi pengetahuan formal di setiap tahapan akademik.</p>
+    <p class="eyebrow" data-i18n="index.edu.eyebrow"><?= htmlspecialchars(homeI18n('index.edu.eyebrow', 'Jejak Akademik', $homeDbId)) ?></p>
+    <h2 class="section-heading" data-i18n="index.edu.title"><?= htmlspecialchars(homeI18n('index.edu.title', 'Pendidikan', $homeDbId)) ?></h2>
+    <p data-i18n="index.edu.desc"><?= htmlspecialchars(homeI18n('index.edu.desc', 'Membangun fondasi pengetahuan formal di setiap tahapan akademik.', $homeDbId)) ?></p>
 
     <div class="grid cols-4" style="margin-top:20px;">
-        <div class="card">
-            <h3>🏫 <span data-i18n="index.edu.sd.title">Sekolah Dasar</span></h3>
-            <p class="meta" data-i18n="index.edu.sd.desc">
-                SD Methodist 5 Medan &amp; SD Bintang Laut
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🏫 <span data-i18n="index.edu.smp.title">Sekolah Menengah Pertama</span></h3>
-            <p class="meta" data-i18n="index.edu.smp.desc">
-                SMP Swasta Bintang Laut, Nias Selatan
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🏫 <span data-i18n="index.edu.sma.title">Sekolah Menengah Atas</span></h3>
-            <p class="meta" data-i18n="index.edu.sma.desc">
-                SMA Negeri 1 Teluk Dalam · Peraih Medali Olimpiade Sains
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🎓 <span data-i18n="index.edu.univ.title">Perguruan Tinggi</span></h3>
-            <p class="meta" data-i18n="index.edu.univ.desc">
-                UPN "Veteran" Jawa Timur · Sarjana Informatika
-            </p>
-        </div>
+        <?php foreach ($homeEducationList as $edu):
+            $k = $edu['key'];
+            $icon = ($k === 'univ') ? '🎓' : '🏫';
+        ?>
+            <div class="card">
+                <h3><?= $icon ?> <span data-i18n="index.edu.<?= $k ?>.title"><?= htmlspecialchars(homeI18n("index.edu.{$k}.title", $edu['title'], $homeDbId)) ?></span></h3>
+                <p class="meta" data-i18n="index.edu.<?= $k ?>.desc">
+                    <?= htmlspecialchars(homeI18n("index.edu.{$k}.desc", $edu['desc'], $homeDbId)) ?>
+                </p>
+            </div>
+        <?php endforeach; ?>
     </div>
 
     <a href="education.php" class="btn outline" style="margin-top:20px; display:inline-block;" data-i18n="index.edu.button">
-        Jelajahi Pendidikan Saya →
+        <?= htmlspecialchars(homeI18n('index.edu.button', 'Jelajahi Pendidikan Saya →', $homeDbId)) ?>
     </a>
 </section>
 
 <section class="reveal">
-    <p class="eyebrow" data-i18n="index.achievement.eyebrow">Prestasi</p>
-    <h2 class="section-heading" data-i18n="index.achievement.title">Sekilas Perjalanan Saya</h2>
-    <p data-i18n="index.achievement.desc">🏆 Sekilas pencapaian yang membentuk perjalanan akademik saya.</p>
+    <p class="eyebrow" data-i18n="index.achievement.eyebrow"><?= htmlspecialchars(homeI18n('index.achievement.eyebrow', 'Prestasi', $homeDbId)) ?></p>
+    <h2 class="section-heading" data-i18n="index.achievement.title"><?= htmlspecialchars(homeI18n('index.achievement.title', 'Sekilas Perjalanan Saya', $homeDbId)) ?></h2>
+    <p data-i18n="index.achievement.desc"><?= htmlspecialchars(homeI18n('index.achievement.desc', '🏆 Sekilas pencapaian yang membentuk perjalanan akademik saya.', $homeDbId)) ?></p>
 
     <div class="fluid-card-grid">
         <?php foreach ($homeAchCardsList as $item):
@@ -504,15 +512,15 @@ include 'partials/header.php';
     </div>
 
     <a href="achievement.php" class="btn outline" style="margin-top:24px; display:inline-block;" data-i18n="index.achievement.button">
-        Lihat Semua Prestasi →
+        <?= htmlspecialchars(homeI18n('index.achievement.button', 'Lihat Semua Prestasi →', $homeDbId)) ?>
     </a>
 </section>
 
 <!-- BAGIAN "WHAT I'VE BUILT" (TERHUBUNG KE DETAIL STUDI KASUS PORTFOLIO) -->
 <section class="reveal" id="built">
-    <p class="eyebrow" data-i18n="index.projects.eyebrow">Karya &amp; Portofolio</p>
-    <h2 class="section-heading" data-i18n="index.projects.title">Apa yang Telah Saya Bangun ⭐</h2>
-    <p data-i18n="index.projects.desc">Setiap proyek berawal dari rasa ingin tahu. Berikut beberapa hal yang telah saya bangun selama perjalanan belajar saya.</p>
+    <p class="eyebrow" data-i18n="index.projects.eyebrow"><?= htmlspecialchars(homeI18n('index.projects.eyebrow', 'Karya & Portofolio', $homeDbId)) ?></p>
+    <h2 class="section-heading" data-i18n="index.projects.title"><?= htmlspecialchars(homeI18n('index.projects.title', 'Apa yang Telah Saya Bangun ⭐', $homeDbId)) ?></h2>
+    <p data-i18n="index.projects.desc"><?= htmlspecialchars(homeI18n('index.projects.desc', 'Setiap proyek berawal dari rasa ingin tahu. Berikut beberapa hal yang telah saya bangun selama perjalanan belajar saya.', $homeDbId)) ?></p>
 
     <div class="fluid-card-grid">
         <?php foreach ($homeProjectsList as $proj):
@@ -549,9 +557,9 @@ include 'partials/header.php';
         <?php endforeach; ?>
     </div>
 
-    <p style="margin-top:24px;" data-i18n="index.portfolio.cta">Tertarik dengan proyek yang telah saya buat?</p>
+    <p style="margin-top:24px;" data-i18n="index.portfolio.cta"><?= htmlspecialchars(homeI18n('index.portfolio.cta', 'Tertarik dengan proyek yang telah saya buat?', $homeDbId)) ?></p>
     <a href="<?= htmlspecialchars($portfolioDomain) ?>/projects" target="_blank" rel="noopener noreferrer" class="btn outline" style="display:inline-block;" data-i18n="index.portfolio.button">
-        Jelajahi Portofolio Saya →
+        <?= htmlspecialchars(homeI18n('index.portfolio.button', 'Jelajahi Portofolio Saya →', $homeDbId)) ?>
     </a>
 </section>
 

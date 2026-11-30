@@ -16,6 +16,25 @@ function safeWriteJson(string $path, array $data): void
     }
 }
 
+function saveTranslationsToSupabase(array $batch): bool
+{
+    if ($batch === []) {
+        return true;
+    }
+
+    $res = supabase('translations', 'POST', $batch, 'on_conflict=key');
+    if (!is_array($res)) {
+        return false;
+    }
+    if (!empty($res['error'])) {
+        return false;
+    }
+    if (isset($res['status']) && ((int) $res['status'] < 200 || (int) $res['status'] >= 300)) {
+        return false;
+    }
+    return true;
+}
+
 $success = '';
 $error = '';
 
@@ -29,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idData = [];
     }
     $batch = [];
+    $nowIso = date('c');
 
     // 1. Upload Foto Profil Baru
     if (isset($_FILES['hero_image']) && $_FILES['hero_image']['error'] === UPLOAD_ERR_OK) {
@@ -49,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // 2. Simpan Nama Universal
-    $namaLengkap = trim($_POST['hero_name'] ?? '');
+    $namaLengkap = trim((string) ($_POST['hero_name'] ?? ''));
     if ($namaLengkap !== '') {
         $idData['hero.name'] = $namaLengkap;
         $enData['hero.name'] = $namaLengkap;
@@ -57,34 +77,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'key'        => 'hero.name',
             'id_text'    => $namaLengkap,
             'en_text'    => $namaLengkap,
-            'updated_at' => date('c')
+            'updated_at' => $nowIso
         ];
     }
 
     // 3. Simpan Teks Terjemahan (Termasuk Tombol Hero)
     if (isset($_POST['translations']) && is_array($_POST['translations'])) {
         foreach ($_POST['translations'] as $k => $vals) {
-            $idVal = trim($vals['id'] ?? '');
-            $enVal = trim($vals['en'] ?? '');
+            $key = trim((string) $k);
+            if ($key === '' || !is_array($vals)) {
+                continue;
+            }
+            $idVal = trim((string) ($vals['id'] ?? ''));
+            $enVal = trim((string) ($vals['en'] ?? ''));
 
             $batch[] = [
-                'key'        => $k,
+                'key'        => $key,
                 'id_text'    => $idVal,
                 'en_text'    => $enVal,
-                'updated_at' => date('c')
+                'updated_at' => $nowIso
             ];
 
-            $idData[$k] = $idVal;
-            $enData[$k] = $enVal;
+            $idData[$key] = $idVal;
+            $enData[$key] = $enVal;
         }
     }
 
     if (!empty($batch)) {
-        supabase('translations', 'POST', $batch, 'on_conflict=key');
+        $dbSaved = saveTranslationsToSupabase($batch);
         safeWriteJson($idPath, $idData);
         safeWriteJson($enPath, $enData);
-        if (!$error) {
-            $success = 'Perubahan Home Hero berhasil disimpan!';
+        if (!$dbSaved) {
+            $error = ($error !== '' ? $error . ' ' : '') . 'Gagal menyimpan perubahan ke database Supabase.';
+        } elseif ($error === '') {
+            $success = 'Perubahan Home Hero berhasil disimpan ke database!';
         }
     }
 }
@@ -101,12 +127,13 @@ if (!is_array($idDict)) {
 $dbRows = supabase('translations', 'GET', null, 'select=key,id_text,en_text');
 if (is_array($dbRows)) {
     foreach ($dbRows as $row) {
-        if (!empty($row['key'])) {
-            if (isset($row['id_text']) && $row['id_text'] !== '') {
-                $idDict[$row['key']] = $row['id_text'];
+        if (is_array($row) && !empty($row['key'])) {
+            $rowKey = (string) $row['key'];
+            if (array_key_exists('id_text', $row) && $row['id_text'] !== null) {
+                $idDict[$rowKey] = (string) $row['id_text'];
             }
-            if (isset($row['en_text']) && $row['en_text'] !== '') {
-                $enDict[$row['key']] = $row['en_text'];
+            if (array_key_exists('en_text', $row) && $row['en_text'] !== null) {
+                $enDict[$rowKey] = (string) $row['en_text'];
             }
         }
     }
