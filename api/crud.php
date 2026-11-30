@@ -70,24 +70,19 @@ if ($action === '') {
     };
 }
 
-// Daftar tabel asli dari Supabase Anda
+// Daftar tabel personal web di Supabase (tabel portofolio sudah dihapus)
 $allowedTables = [
     'about_settings',
     'achievements',
     'achievements_header',
     'appearance_settings',
     'articles',
-    'certificates',
-    'certificates_header',
     'contact_content',
     'contact_messages',
     'general_settings',
     'home_settings',
     'messages',
-    'projects',
     'seo_settings',
-    'services',
-    'services_header',
     'translations',
     'visitor_logs'
 ];

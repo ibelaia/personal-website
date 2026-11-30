@@ -6,6 +6,40 @@ $portfolioDomain = (defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !==
     ? rtrim(trim((string) PORTFOLIO_URL), '/')
     : 'https://portfolio-ibelaia.vercel.app';
 
+if (file_exists(__DIR__ . '/supabase.php')) {
+    require_once __DIR__ . '/supabase.php';
+}
+
+// Ambil terjemahan terbaru dari Supabase agar sinkron dengan perubahan di dashboard admin
+$homeDbId = [];
+$homeDbEn = [];
+if (function_exists('supabase')) {
+    $trRows = supabase('translations', 'GET', null, 'select=key,id_text,en_text');
+    if (is_array($trRows)) {
+        foreach ($trRows as $r) {
+            if (!empty($r['key'])) {
+                $k = (string) $r['key'];
+                if (isset($r['id_text']) && $r['id_text'] !== '') {
+                    $homeDbId[$k] = (string) $r['id_text'];
+                }
+                if (isset($r['en_text']) && $r['en_text'] !== '') {
+                    $homeDbEn[$k] = (string) $r['en_text'];
+                }
+            }
+        }
+    }
+}
+
+$homeLangIdJson = json_encode($homeDbId, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?: '{}';
+$homeLangEnJson = json_encode($homeDbEn, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?: '{}';
+
+if (!function_exists('homeI18n')) {
+    function homeI18n(string $key, string $fallbackId, array $dbId): string
+    {
+        return (isset($dbId[$key]) && $dbId[$key] !== '') ? $dbId[$key] : $fallbackId;
+    }
+}
+
 if (!function_exists('resolveHomeAchievementImageSrc')) {
     function resolveHomeAchievementImageSrc(string $rawImage): string
     {
@@ -132,55 +166,29 @@ foreach ($customSections as $s) {
     }
 }
 
-// Mengambil proyek langsung dari data/projects.json
-$homeProjectsList = [];
-$projJsonPath = __DIR__ . '/data/projects.json';
-
-if (file_exists($projJsonPath)) {
-    $projFullData = json_decode(file_get_contents($projJsonPath), true);
-    if (is_array($projFullData)) {
-        foreach ($projFullData as $proj) {
-            $loc = $proj['location'] ?? 'home';
-            if ($loc === 'home' || empty($loc)) {
-                $homeProjectsList[] = [
-                    'title'     => $proj['title'] ?? 'Proyek Unggulan',
-                    'category'  => $proj['category'] ?? 'Development',
-                    'overview'  => $proj['overview'] ?? 'Deskripsi proyek.',
-                    'thumbnail' => $proj['thumbnail'] ?? '',
-                    'slug'      => $proj['slug'] ?? '',
-                    'type'      => $proj['type'] ?? 'single'
-                ];
-            }
-            if (count($homeProjectsList) >= 3) break;
-        }
-    }
-}
-
-if (empty($homeProjectsList)) {
-    $homeProjectsList = [
-        [
-            'title' => 'Smart AgriSense IoT Platform',
-            'category' => 'Internet of Things (IoT)',
-            'overview' => 'Sistem pemantauan kelembapan tanah otomatis dan kendali pompa irigasi.',
-            'slug' => 'smart-agrisense-iot-platform',
-            'type' => 'single'
-        ],
-        [
-            'title' => 'UI/UX Design Projects Collection',
-            'category' => 'UI/UX Design',
-            'overview' => 'Arsip komprehensif eksplorasi desain antarmuka mobile dan sistem desain.',
-            'slug' => 'ui-design-projects',
-            'type' => 'multi'
-        ],
-        [
-            'title' => 'NexusFlow Analytics Platform',
-            'category' => 'Full-Stack System',
-            'overview' => 'Enterprise-grade analytics engine delivering real-time telemetry.',
-            'slug' => 'nexusflow-analytics-platform',
-            'type' => 'single'
-        ]
-    ];
-}
+$homeProjectsList = [
+    [
+        'title' => 'Smart AgriSense IoT Platform',
+        'category' => 'Internet of Things (IoT)',
+        'overview' => 'Sistem pemantauan kelembapan tanah otomatis dan kendali pompa irigasi.',
+        'slug' => 'smart-agrisense-iot-platform',
+        'type' => 'single'
+    ],
+    [
+        'title' => 'UI/UX Design Projects Collection',
+        'category' => 'UI/UX Design',
+        'overview' => 'Arsip komprehensif eksplorasi desain antarmuka mobile dan sistem desain.',
+        'slug' => 'ui-design-projects',
+        'type' => 'multi'
+    ],
+    [
+        'title' => 'NexusFlow Analytics Platform',
+        'category' => 'Full-Stack System',
+        'overview' => 'Enterprise-grade analytics engine delivering real-time telemetry.',
+        'slug' => 'nexusflow-analytics-platform',
+        'type' => 'single'
+    ]
+];
 
 include 'partials/header.php';
 ?>
@@ -298,16 +306,16 @@ include 'partials/header.php';
 
 <section class="hero" id="home">
     <div class="hero-text fade-in">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Halo, Saya</p>
-        <h1 data-i18n="hero.name">Ibe Zisokhi Laia</h1>
-        <p data-i18n="hero.subtitle">Mahasiswa Informatika · Calon Full-Stack &amp; Web3 Developer</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow"><?= htmlspecialchars(homeI18n('hero.eyebrow', 'Halo, Saya', $homeDbId)) ?></p>
+        <h1 data-i18n="hero.name"><?= htmlspecialchars(homeI18n('hero.name', 'Ibe Zisokhi Laia', $homeDbId)) ?></h1>
+        <p data-i18n="hero.subtitle"><?= htmlspecialchars(homeI18n('hero.subtitle', 'Mahasiswa Informatika · Calon Full-Stack & Web3 Developer', $homeDbId)) ?></p>
         <p style="margin-top:10px;" data-i18n="hero.paragraph">
-            Bersemangat dalam rekayasa perangkat lunak, eksplorasi teknologi Web3, dan pembangunan sistem digital yang bermanfaat. Ruang digital ini mendokumentasikan proses belajar, karya proyek, dan perkembangan keahlian saya.
+            <?= htmlspecialchars(homeI18n('hero.paragraph', 'Bersemangat dalam rekayasa perangkat lunak, eksplorasi teknologi Web3, dan pembangunan sistem digital yang bermanfaat. Ruang digital ini mendokumentasikan proses belajar, karya proyek, dan perkembangan keahlian saya.', $homeDbId)) ?>
         </p>
 
         <div class="cta">
-            <a href="journey.php"><button data-i18n="hero.btn.journey">Perjalanan</button></a>
-            <a href="contact.php"><button data-i18n="hero.btn.contact">Kontak</button></a>
+            <a href="journey.php"><button data-i18n="hero.btn.journey"><?= htmlspecialchars(homeI18n('hero.btn.journey', 'Perjalanan', $homeDbId)) ?></button></a>
+            <a href="contact.php"><button data-i18n="hero.btn.contact"><?= htmlspecialchars(homeI18n('hero.btn.contact', 'Kontak', $homeDbId)) ?></button></a>
         </div>
     </div>
 
@@ -327,24 +335,24 @@ include 'partials/header.php';
         </div>
 
         <div class="about-text">
-            <p class="eyebrow" data-i18n="index.about.eyebrow">Tentang</p>
-            <h2 class="section-heading" data-i18n="index.about.title">Siapa Saya</h2>
+            <p class="eyebrow" data-i18n="index.about.eyebrow"><?= htmlspecialchars(homeI18n('index.about.eyebrow', 'Tentang', $homeDbId)) ?></p>
+            <h2 class="section-heading" data-i18n="index.about.title"><?= htmlspecialchars(homeI18n('index.about.title', 'Siapa Saya', $homeDbId)) ?></h2>
 
             <p data-i18n="index.about.p1">
-                Saya adalah mahasiswa Informatika yang memiliki minat besar terhadap teknologi dan pembelajaran berkelanjutan.
+                <?= htmlspecialchars(homeI18n('index.about.p1', 'Saya adalah mahasiswa Informatika yang memiliki minat besar terhadap teknologi dan pembelajaran berkelanjutan.', $homeDbId)) ?>
             </p>
 
             <p data-i18n="index.about.p2">
-                Saat ini saya sedang memperdalam pengetahuan di bidang frontend development, backend development, software engineering, dan teknologi Web3 melalui berbagai proyek praktik serta pembelajaran mandiri.
+                <?= htmlspecialchars(homeI18n('index.about.p2', 'Saat ini saya sedang memperdalam pengetahuan di bidang frontend development, backend development, software engineering, dan teknologi Web3 melalui berbagai proyek praktik serta pembelajaran mandiri.', $homeDbId)) ?>
             </p>
 
             <p data-i18n="index.about.p3">
-                Website ini menjadi tempat untuk mendokumentasikan perjalanan, pengalaman, pemikiran, dan perkembangan diri saya dalam perjalanan menjadi seorang software developer profesional.
+                <?= htmlspecialchars(homeI18n('index.about.p3', 'Website ini menjadi tempat untuk mendokumentasikan perjalanan, pengalaman, pemikiran, dan perkembangan diri saya dalam perjalanan menjadi seorang software developer profesional.', $homeDbId)) ?>
             </p>
 
             <p style="margin-top:16px;">
                 <a href="about.php" class="btn outline" data-i18n="index.about.button">
-                    Pelajari Lebih Lanjut Tentang Saya →
+                    <?= htmlspecialchars(homeI18n('index.about.button', 'Pelajari Lebih Lanjut Tentang Saya →', $homeDbId)) ?>
                 </a>
             </p>
         </div>
@@ -515,7 +523,6 @@ include 'partials/header.php';
             $projSlug  = $proj['slug'] ?? '';
             $projType  = $proj['type'] ?? 'single';
 
-            // Mengarahkan tombol Detail Studi Kasus ke halaman detail project Next.js yang sesuai
             $targetUrl = ($projType === 'multi') ? "projects/collection/$projSlug" : "projects/$projSlug";
             $fullProjectUrl = $portfolioDomain . '/' . ltrim($targetUrl, '/');
         ?>
@@ -673,8 +680,24 @@ include 'partials/header.php';
 </section>
 
 <script>
+const homeDbTranslations = {
+    id: <?= $homeLangIdJson ?>,
+    en: <?= $homeLangEnJson ?>
+};
+
+function applyDbTranslationsToI18n(lang) {
+    const dict = homeDbTranslations[lang] || homeDbTranslations.id || {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key && Object.prototype.hasOwnProperty.call(dict, key) && dict[key] !== '') {
+            el.textContent = dict[key];
+        }
+    });
+}
+
 function syncHomeDynLanguages() {
     const currentLang = localStorage.getItem('lang') || localStorage.getItem('preferred_lang') || 'id';
+    applyDbTranslationsToI18n(currentLang);
     document.querySelectorAll('.ach-dyn-text').forEach(el => {
         const text = (currentLang === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-id');
         if (text) {
