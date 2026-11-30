@@ -59,7 +59,9 @@ $portfolioHref = defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== ''
             
             <!-- Link Portofolio -->
             <li>
-                <a href="<?= htmlspecialchars($portfolioHref) ?>"
+                <a id="navPortfolioLink"
+                   href="<?= htmlspecialchars($portfolioHref) ?>"
+                   data-portfolio-url="<?= htmlspecialchars($portfolioHref) ?>"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="portfolio-link"
@@ -115,22 +117,40 @@ $portfolioHref = defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== ''
       </nav>
     </div>
 
-    <!-- SCRIPT OTOMATIS PENYESUAIAN TEKS ARSIP/ARCHIVE -->
+    <!-- SCRIPT OTOMATIS PENYESUAIAN TEKS ARSIP/ARCHIVE & LINK PORTOFOLIO -->
     <script>
     (function() {
+        var TARGET_PORTFOLIO_URL = 'https://portfolio-ibelaia.vercel.app';
+
+        function enforcePortfolioUrl() {
+            var links = document.querySelectorAll('.portfolio-link, #navPortfolioLink');
+            links.forEach(function(el) {
+                var desired = el.getAttribute('data-portfolio-url') || TARGET_PORTFOLIO_URL;
+                if (el.getAttribute('href') !== desired) {
+                    el.setAttribute('href', desired);
+                }
+                el.setAttribute('target', '_blank');
+                el.setAttribute('rel', 'noopener noreferrer');
+            });
+        }
+
         function syncNavArchiveText() {
             var currentLang = localStorage.getItem('lang') || localStorage.getItem('preferred_lang') || 'id';
             var archiveLinks = document.querySelectorAll('.nav-archive-link');
             archiveLinks.forEach(function(el) {
                 el.textContent = (currentLang === 'en') ? 'Archive' : 'Arsip';
             });
+            enforcePortfolioUrl();
         }
+
         document.addEventListener('DOMContentLoaded', syncNavArchiveText);
+        window.addEventListener('load', enforcePortfolioUrl);
         document.addEventListener('click', function(e) {
+            enforcePortfolioUrl();
             if (e.target.closest('[data-lang]')) {
                 setTimeout(syncNavArchiveText, 60);
             }
-        });
+        }, true);
         syncNavArchiveText();
     })();
     </script>
