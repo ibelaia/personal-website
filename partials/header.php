@@ -21,6 +21,19 @@ $portfolioHref = defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== ''
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title) ?> — Ibe Laia</title>
     <link rel="stylesheet" href="css/style.css">
+    <script>
+    (function() {
+        try {
+            var savedTheme = localStorage.getItem('theme') || localStorage.getItem('preferred_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.body.classList.add('dark');
+                });
+            }
+        } catch (e) {}
+    })();
+    </script>
 </head>
 <body>
 

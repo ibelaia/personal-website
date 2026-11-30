@@ -2,6 +2,10 @@
 $page  = 'home';
 $title = 'Home';
 
+$portfolioDomain = (defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== '')
+    ? rtrim(trim((string) PORTFOLIO_URL), '/')
+    : 'https://portfolio-ibelaia.vercel.app';
+
 if (!function_exists('resolveHomeAchievementImageSrc')) {
     function resolveHomeAchievementImageSrc(string $rawImage): string
     {
@@ -314,7 +318,7 @@ include 'partials/header.php';
     </div>
 </section>
 
-<section class="about reveal" id="about">
+<section class="reveal" id="about">
     <div class="about-container">
         <div class="about-image">
             <div class="img-box">
@@ -513,8 +517,7 @@ include 'partials/header.php';
 
             // Mengarahkan tombol Detail Studi Kasus ke halaman detail project Next.js yang sesuai
             $targetUrl = ($projType === 'multi') ? "projects/collection/$projSlug" : "projects/$projSlug";
-            $portfolioBaseUrl = defined('PORTFOLIO_URL') ? PORTFOLIO_URL : 'http://localhost:3000/';
-            $fullProjectUrl = rtrim($portfolioBaseUrl, '/') . '/' . ltrim($targetUrl, '/');
+            $fullProjectUrl = $portfolioDomain . '/' . ltrim($targetUrl, '/');
         ?>
             <div class="project-card-custom" style="border-color: rgba(245, 158, 11, 0.35); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.08);">
                 <div class="card-thumb-banner">
@@ -530,7 +533,7 @@ include 'partials/header.php';
                     <p class="meta" style="margin-bottom:8px; font-size:12px; color:#38bdf8; font-family:monospace;"><?= htmlspecialchars($projCat) ?></p>
                     <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55; margin-bottom:12px; flex:1;"><?= htmlspecialchars($projDesc) ?></p>
                     <div style="margin-top:auto; padding-top:8px;">
-                        <a href="<?= htmlspecialchars($fullProjectUrl) ?>" target="_blank" class="btn outline" style="padding:6px 16px; font-size:12px; border-color: rgba(139,92,246,0.6); color: #c4b5fd;">
+                        <a href="<?= htmlspecialchars($fullProjectUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn outline" style="padding:6px 16px; font-size:12px; border-color: rgba(139,92,246,0.6); color: #c4b5fd;">
                             Detail Studi Kasus →
                         </a>
                     </div>
@@ -540,7 +543,7 @@ include 'partials/header.php';
     </div>
 
     <p style="margin-top:24px;" data-i18n="index.portfolio.cta">Tertarik dengan proyek yang telah saya buat?</p>
-    <a href="<?= rtrim((defined('PORTFOLIO_URL') ? PORTFOLIO_URL : 'http://localhost:3000/'), '/') ?>/projects" target="_blank" rel="noopener noreferrer" class="btn outline" style="display:inline-block;" data-i18n="index.portfolio.button">
+    <a href="<?= htmlspecialchars($portfolioDomain) ?>/projects" target="_blank" rel="noopener noreferrer" class="btn outline" style="display:inline-block;" data-i18n="index.portfolio.button">
         Jelajahi Portofolio Saya →
     </a>
 </section>
@@ -678,6 +681,7 @@ function syncHomeDynLanguages() {
             el.textContent = text;
         }
     });
+    document.querySelectorAll('section.reveal').forEach(sec => sec.classList.add('active'));
 }
 
 document.addEventListener('DOMContentLoaded', syncHomeDynLanguages);
