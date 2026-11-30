@@ -1,5 +1,7 @@
 <?php
-require_once __DIR__ . '/../config.php';
+if (file_exists(__DIR__ . '/../config.php')) {
+    require_once __DIR__ . '/../config.php';
+}
 
 if (!isset($page))  { $page = ''; }
 if (!isset($title)) { $title = 'Ibe Laia'; }
@@ -7,6 +9,10 @@ if (!isset($title)) { $title = 'Ibe Laia'; }
 function navActive($current, $target) {
     return $current === $target ? 'active' : '';
 }
+
+$portfolioHref = defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== ''
+    ? trim((string) PORTFOLIO_URL)
+    : 'https://portfolio-ibelaia.vercel.app';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -20,7 +26,7 @@ function navActive($current, $target) {
 
     <div class="navbar-wrap">
       <nav class="navbar">
-        <a href="index.php" class="logo" style="text-decoration:none; color:inherit;">Ibe Laia</a>
+        <a href="index.php" class="logo" style="text-decoration:none; color:#ffffff;">Ibe Laia</a>
 
         <!-- MENU UTAMA DENGAN DUKUNGAN DWIBAHASA PENUH -->
         <ul class="menu">
@@ -40,7 +46,7 @@ function navActive($current, $target) {
             
             <!-- Link Portofolio -->
             <li>
-                <a href="<?= defined('PORTFOLIO_URL') ? PORTFOLIO_URL : '/portfolio-ibelaia/' ?>"
+                <a href="<?= htmlspecialchars($portfolioHref) ?>"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="portfolio-link"
@@ -55,10 +61,10 @@ function navActive($current, $target) {
                 <span data-i18n="nav.contactBtn">Contact Me</span> 📞
             </a>
 
-            <button id="hamburger" class="hamburger" aria-label="Buka menu" aria-expanded="false">Menu</button>
+            <button type="button" id="hamburger" class="hamburger" aria-label="Buka menu" aria-expanded="false">Menu</button>
 
             <div class="menu-trigger-wrap">
-                <button id="menuTrigger" class="menu-trigger" aria-label="Buka opsi lain" aria-expanded="false">
+                <button type="button" id="menuTrigger" class="menu-trigger" aria-label="Buka opsi lain" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
 
