@@ -59,9 +59,7 @@ $portfolioHref = defined('PORTFOLIO_URL') && trim((string) PORTFOLIO_URL) !== ''
             
             <!-- Link Portofolio -->
             <li>
-                <a id="navPortfolioLink"
-                   href="<?= htmlspecialchars($portfolioHref) ?>"
-                   data-portfolio-url="<?= htmlspecialchars($portfolioHref) ?>"
+                <a href="https://portfolio-ibelaia.vercel.app"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="portfolio-link"
