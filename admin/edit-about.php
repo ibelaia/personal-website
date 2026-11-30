@@ -9,34 +9,43 @@ $enPath    = __DIR__ . '/../lang/en.json';
 $idPath    = __DIR__ . '/../lang/id.json';
 $cardsPath = __DIR__ . '/../data/about_cards.json';
 
-if (!file_exists($cardsPath)) {
-    $defaultCards = [
-        'personality' => [
-            ['id' => 'curious', 'title_id' => 'Rasa Ingin Tahu Tinggi', 'title_en' => 'Curious', 'desc_id' => 'Saya senang mengeksplorasi teknologi baru, bereksperimen dengan ide, dan memahami cara kerja sesuatu lebih dalam.', 'desc_en' => 'I enjoy exploring new technologies, experimenting with ideas, and understanding how things work beyond the surface.'],
-            ['id' => 'persistent', 'title_id' => 'Gigih', 'title_en' => 'Persistent', 'desc_id' => 'Saya percaya setiap tantangan adalah bagian dari proses belajar. Walau progres terasa lambat, saya memilih untuk terus maju.', 'desc_en' => 'I believe every challenge is part of the learning process. Even when progress feels slow, I choose to keep moving forward.'],
-            ['id' => 'responsible', 'title_id' => 'Bertanggung Jawab', 'title_en' => 'Responsible', 'desc_id' => 'Saya selalu mengingatkan diri bahwa pendidikan dan karier saya bukan hanya untuk masa depan saya sendiri, tapi juga untuk orang-orang yang percaya pada saya, terutama keluarga.', 'desc_en' => 'I always remind myself that my education and career are not only for my own future but also for the people who believe in me, especially my family.'],
-            ['id' => 'growth', 'title_id' => 'Berorientasi Perkembangan', 'title_en' => 'Growth-Oriented', 'desc_id' => 'Daripada mengejar kesuksesan instan, saya fokus memperbaiki diri setiap hari lewat pembelajaran konsisten dan pengalaman nyata.', 'desc_en' => 'Rather than chasing quick success, I focus on improving myself every day through consistent learning and real-world experience.']
-        ],
-        'values' => [
-            ['id' => 'consistency', 'title_id' => 'Konsistensi di Atas Bakat', 'title_en' => 'Consistency Over Talent', 'desc_id' => 'Saya percaya usaha kecil yang konsisten pada akhirnya akan menghasilkan hasil yang berarti. Setiap pencapaian besar dimulai dari kebiasaan sederhana sehari-hari.', 'desc_en' => 'I believe that small, consistent efforts will eventually create meaningful results. Every big achievement starts from simple daily habits.'],
-            ['id' => 'responsibility', 'title_id' => 'Tanggung Jawab', 'title_en' => 'Responsibility', 'desc_id' => 'Kesuksesan bukan hanya soal mencapai tujuan pribadi, tapi juga memenuhi tanggung jawab kepada diri sendiri, keluarga, dan masa depan yang ingin saya bangun.', 'desc_en' => 'Success is not only about reaching personal goals but also about fulfilling responsibilities toward myself, my family, and the future I want to build.'],
-            ['id' => 'learning', 'title_id' => 'Belajar Seumur Hidup', 'title_en' => 'Lifelong Learning', 'desc_id' => 'Teknologi berkembang setiap hari, dan saya percaya pembelajaran berkelanjutan adalah kunci untuk tetap relevan dan menciptakan solusi yang bermakna.', 'desc_en' => 'Technology evolves every day, and I believe continuous learning is the key to staying relevant and creating meaningful solutions.']
-        ],
-        'interests' => [
-            ['icon' => '🌐', 'title_id' => 'Pengembangan Web', 'title_en' => 'Web Development'],
-            ['icon' => '⛓️', 'title_id' => 'Web3 & Blockchain', 'title_en' => 'Web3 & Blockchain'],
-            ['icon' => '🤖', 'title_id' => 'Otomasi dengan n8n', 'title_en' => 'Automation with n8n'],
-            ['icon' => '🎨', 'title_id' => 'Desain UI/UX', 'title_en' => 'UI/UX Design'],
-            ['icon' => '🎵', 'title_id' => 'Musik', 'title_en' => 'Music'],
-            ['icon' => '⚽', 'title_id' => 'Futsal', 'title_en' => 'Futsal'],
-            ['icon' => '🎮', 'title_id' => 'Gaming', 'title_en' => 'Gaming'],
-            ['icon' => '✈️', 'title_id' => 'Traveling', 'title_en' => 'Traveling']
-        ]
-    ];
-    file_put_contents($cardsPath, json_encode($defaultCards, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+function safeWriteAboutJson(string $path, array $data): void
+{
+    $dir = dirname($path);
+    if ((file_exists($path) && is_writable($path)) || (!file_exists($path) && is_writable($dir))) {
+        @file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
 }
 
-$cardsData = json_decode(file_get_contents($cardsPath), true) ?: [];
+$defaultCards = [
+    'personality' => [
+        ['id' => 'curious', 'title_id' => 'Rasa Ingin Tahu Tinggi', 'title_en' => 'Curious', 'desc_id' => 'Saya senang mengeksplorasi teknologi baru, bereksperimen dengan ide, dan memahami cara kerja sesuatu lebih dalam.', 'desc_en' => 'I enjoy exploring new technologies, experimenting with ideas, and understanding how things work beyond the surface.'],
+        ['id' => 'persistent', 'title_id' => 'Gigih', 'title_en' => 'Persistent', 'desc_id' => 'Saya percaya setiap tantangan adalah bagian dari proses belajar. Walau progres terasa lambat, saya memilih untuk terus maju.', 'desc_en' => 'I believe every challenge is part of the learning process. Even when progress feels slow, I choose to keep moving forward.'],
+        ['id' => 'responsible', 'title_id' => 'Bertanggung Jawab', 'title_en' => 'Responsible', 'desc_id' => 'Saya selalu mengingatkan diri bahwa pendidikan dan karier saya bukan hanya untuk masa depan saya sendiri, tapi juga untuk orang-orang yang percaya pada saya, terutama keluarga.', 'desc_en' => 'I always remind myself that my education and career are not only for my own future but also for the people who believe in me, especially my family.'],
+        ['id' => 'growth', 'title_id' => 'Berorientasi Perkembangan', 'title_en' => 'Growth-Oriented', 'desc_id' => 'Daripada mengejar kesuksesan instan, saya fokus memperbaiki diri setiap hari lewat pembelajaran konsisten dan pengalaman nyata.', 'desc_en' => 'Rather than chasing quick success, I focus on improving myself every day through consistent learning and real-world experience.']
+    ],
+    'values' => [
+        ['id' => 'consistency', 'title_id' => 'Konsistensi di Atas Bakat', 'title_en' => 'Consistency Over Talent', 'desc_id' => 'Saya percaya usaha kecil yang konsisten pada akhirnya akan menghasilkan hasil yang berarti. Setiap pencapaian besar dimulai dari kebiasaan sederhana sehari-hari.', 'desc_en' => 'I believe that small, consistent efforts will eventually create meaningful results. Every big achievement starts from simple daily habits.'],
+        ['id' => 'responsibility', 'title_id' => 'Tanggung Jawab', 'title_en' => 'Responsibility', 'desc_id' => 'Kesuksesan bukan hanya soal mencapai tujuan pribadi, tapi juga memenuhi tanggung jawab kepada diri sendiri, keluarga, dan masa depan yang ingin saya bangun.', 'desc_en' => 'Success is not only about reaching personal goals but also about fulfilling responsibilities toward myself, my family, and the future I want to build.'],
+        ['id' => 'learning', 'title_id' => 'Belajar Seumur Hidup', 'title_en' => 'Lifelong Learning', 'desc_id' => 'Teknologi berkembang setiap hari, dan saya percaya pembelajaran berkelanjutan adalah kunci untuk tetap relevan dan menciptakan solusi yang bermakna.', 'desc_en' => 'Technology evolves every day, and I believe continuous learning is the key to staying relevant and creating meaningful solutions.']
+    ],
+    'interests' => [
+        ['icon' => '🌐', 'title_id' => 'Pengembangan Web', 'title_en' => 'Web Development'],
+        ['icon' => '⛓️', 'title_id' => 'Web3 & Blockchain', 'title_en' => 'Web3 & Blockchain'],
+        ['icon' => '🤖', 'title_id' => 'Otomasi dengan n8n', 'title_en' => 'Automation with n8n'],
+        ['icon' => '🎨', 'title_id' => 'Desain UI/UX', 'title_en' => 'UI/UX Design'],
+        ['icon' => '🎵', 'title_id' => 'Musik', 'title_en' => 'Music'],
+        ['icon' => '⚽', 'title_id' => 'Futsal', 'title_en' => 'Futsal'],
+        ['icon' => '🎮', 'title_id' => 'Gaming', 'title_en' => 'Gaming'],
+        ['icon' => '✈️', 'title_id' => 'Traveling', 'title_en' => 'Traveling']
+    ]
+];
+
+if (!file_exists($cardsPath)) {
+    safeWriteAboutJson($cardsPath, $defaultCards);
+}
+
+$cardsData = file_exists($cardsPath) ? (json_decode(file_get_contents($cardsPath), true) ?: $defaultCards) : $defaultCards;
 
 $success = '';
 $error = '';
@@ -44,12 +53,23 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $enData = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];
     $idData = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
+    if (!is_array($enData)) {
+        $enData = [];
+    }
+    if (!is_array($idData)) {
+        $idData = [];
+    }
     $batch = [];
 
     if (isset($_FILES['about_home_img']) && $_FILES['about_home_img']['error'] === UPLOAD_ERR_OK) {
         $ext = strtolower(pathinfo($_FILES['about_home_img']['name'], PATHINFO_EXTENSION));
-        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
-            move_uploaded_file($_FILES['about_home_img']['tmp_name'], __DIR__ . '/../assets/img/about.jpg.png');
+        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+            $destDir = __DIR__ . '/../assets/img';
+            if (is_writable($destDir)) {
+                @move_uploaded_file($_FILES['about_home_img']['tmp_name'], $destDir . '/about.jpg.png');
+            } else {
+                $error = 'Upload foto lokal tidak didukung di hosting read-only (Vercel).';
+            }
         } else {
             $error = 'Format file foto harus JPG, PNG, atau WebP.';
         }
@@ -71,8 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $enData[$k] = $enVal;
         }
         supabase('translations', 'POST', $batch, 'on_conflict=key');
-        file_put_contents($idPath, json_encode($idData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        file_put_contents($enPath, json_encode($enData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        safeWriteAboutJson($idPath, $idData);
+        safeWriteAboutJson($enPath, $enData);
     }
 
     $newCards = [
@@ -119,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    file_put_contents($cardsPath, json_encode($newCards, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    safeWriteAboutJson($cardsPath, $newCards);
     $cardsData = $newCards;
 
     if (!$error) {
@@ -129,6 +149,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $enDict = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];
 $idDict = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
+if (!is_array($enDict)) {
+    $enDict = [];
+}
+if (!is_array($idDict)) {
+    $idDict = [];
+}
+
+$dbRows = supabase('translations', 'GET', null, 'select=key,id_text,en_text');
+if (is_array($dbRows)) {
+    foreach ($dbRows as $row) {
+        if (!empty($row['key'])) {
+            if (isset($row['id_text']) && $row['id_text'] !== '') {
+                $idDict[$row['key']] = $row['id_text'];
+            }
+            if (isset($row['en_text']) && $row['en_text'] !== '') {
+                $enDict[$row['key']] = $row['en_text'];
+            }
+        }
+    }
+}
 
 function getVal($dict, $key, $fallback = '') {
     return (!empty($dict[$key])) ? $dict[$key] : $fallback;
@@ -498,18 +538,18 @@ function getVal($dict, $key, $fallback = '') {
                 <div class="field-item">
                     <label>Paragraf 1 (Perkenalan)</label>
                     <div class="lang-field lang-id"><textarea name="translations[index.about.p1][id]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p1')) ?></textarea></div>
-                    <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p1][en]" class="clean-input"><?= htmlspecialchars(getVal($enDict, 'index.about.p1')) ?></textarea></div>
+                    <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p1][en]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p1')) ?></textarea></div>
                 </div>
                 <div class="grid-2-col">
                     <div class="field-item">
                         <label>Paragraf 2 (Fokus Belajar)</label>
                         <div class="lang-field lang-id"><textarea name="translations[index.about.p2][id]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p2')) ?></textarea></div>
-                        <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p2][en]" class="clean-input"><?= htmlspecialchars(getVal($enDict, 'index.about.p2')) ?></textarea></div>
+                        <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p2][en]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p2')) ?></textarea></div>
                     </div>
                     <div class="field-item">
                         <label>Paragraf 3 (Tujuan Web)</label>
                         <div class="lang-field lang-id"><textarea name="translations[index.about.p3][id]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p3')) ?></textarea></div>
-                        <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p3][en]" class="clean-input"><?= htmlspecialchars(getVal($enDict, 'index.about.p3')) ?></textarea></div>
+                        <div class="lang-field lang-en" style="display:none;"><textarea name="translations[index.about.p3][en]" class="clean-input"><?= htmlspecialchars(getVal($idDict, 'index.about.p3')) ?></textarea></div>
                     </div>
                 </div>
                 <div class="field-item">

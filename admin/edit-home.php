@@ -1,26 +1,47 @@
 <?php
-$pageTitle = 'Edit Home Hero';$topbarTitle = 'Website Content / Home';
+$pageTitle = 'Edit Home Hero';
+$topbarTitle = 'Website Content / Home';
 
 require_once __DIR__ . '/../supabase.php';
 require_once __DIR__ . '/partials/header.php';
 
-$enPath = __DIR__ . '/../lang/en.json';$idPath = __DIR__ . '/../lang/id.json';
+$enPath = __DIR__ . '/../lang/en.json';
+$idPath = __DIR__ . '/../lang/id.json';
 
-$success = '';$error = '';
+function safeWriteJson(string $path, array $data): void
+{
+    $dir = dirname($path);
+    if ((file_exists($path) && is_writable($path)) || (!file_exists($path) && is_writable($dir))) {
+        @file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+}
+
+$success = '';
+$error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $enData = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];$idData = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
-    if (!is_array($enData)) {$enData = [];
+    $enData = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];
+    $idData = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
+    if (!is_array($enData)) {
+        $enData = [];
     }
-    if (!is_array($idData)) {$idData = [];
+    if (!is_array($idData)) {
+        $idData = [];
     }
     $batch = [];
 
     // 1. Upload Foto Profil Baru
-    if (isset($_FILES['hero_image']) &&$_FILES['hero_image']['error'] === UPLOAD_ERR_OK) {
+    if (isset($_FILES['hero_image']) && $_FILES['hero_image']['error'] === UPLOAD_ERR_OK) {
         $ext = strtolower(pathinfo($_FILES['hero_image']['name'], PATHINFO_EXTENSION));
-        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {$dest = __DIR__ . '/../assets/img/hero-1.jpg.png';
-            if (!move_uploaded_file($_FILES['hero_image']['tmp_name'], $dest)) {$error = 'Gagal mengunggah gambar hero.';
+        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+            $destDir = __DIR__ . '/../assets/img';
+            $dest = $destDir . '/hero-1.jpg.png';
+            if (is_writable($destDir)) {
+                if (!@move_uploaded_file($_FILES['hero_image']['tmp_name'], $dest)) {
+                    $error = 'Gagal mengunggah gambar hero.';
+                }
+            } else {
+                $error = 'Upload file lokal tidak didukung di hosting read-only (Vercel). Gunakan penyimpanan cloud atau push gambar via GitHub.';
             }
         } else {
             $error = 'Format file foto harus JPG, PNG, atau WebP.';
@@ -30,8 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 2. Simpan Nama Universal
     $namaLengkap = trim($_POST['hero_name'] ?? '');
     if ($namaLengkap !== '') {
-        $idData['hero.name'] =$namaLengkap;
-        $enData['hero.name'] =$namaLengkap;
+        $idData['hero.name'] = $namaLengkap;
+        $enData['hero.name'] = $namaLengkap;
         $batch[] = [
             'key'        => 'hero.name',
             'id_text'    => $namaLengkap,
@@ -42,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 3. Simpan Teks Terjemahan (Termasuk Tombol Hero)
     if (isset($_POST['translations']) && is_array($_POST['translations'])) {
-        foreach ($_POST['translations'] as $k =>$vals) {
+        foreach ($_POST['translations'] as $k => $vals) {
             $idVal = trim($vals['id'] ?? '');
             $enVal = trim($vals['en'] ?? '');
 
@@ -53,24 +74,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'updated_at' => date('c')
             ];
 
-            $idData[$k] =$idVal;
-            $enData[$k] =$enVal;
+            $idData[$k] = $idVal;
+            $enData[$k] = $enVal;
         }
     }
 
     if (!empty($batch)) {
         supabase('translations', 'POST', $batch, 'on_conflict=key');
-        file_put_contents($idPath, json_encode($idData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        file_put_contents($enPath, json_encode($enData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        if (!$error) {$success = 'Perubahan Home Hero berhasil disimpan!';
+        safeWriteJson($idPath, $idData);
+        safeWriteJson($enPath, $enData);
+        if (!$error) {
+            $success = 'Perubahan Home Hero berhasil disimpan!';
         }
     }
 }
 
-$enDict = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];$idDict = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
-if (!is_array($enDict)) {$enDict = [];
+$enDict = file_exists($enPath) ? json_decode(file_get_contents($enPath), true) : [];
+$idDict = file_exists($idPath) ? json_decode(file_get_contents($idPath), true) : [];
+if (!is_array($enDict)) {
+    $enDict = [];
 }
-if (!is_array($idDict)) {$idDict = [];
+if (!is_array($idDict)) {
+    $idDict = [];
+}
+
+$dbRows = supabase('translations', 'GET', null, 'select=key,id_text,en_text');
+if (is_array($dbRows)) {
+    foreach ($dbRows as $row) {
+        if (!empty($row['key'])) {
+            if (isset($row['id_text']) && $row['id_text'] !== '') {
+                $idDict[$row['key']] = $row['id_text'];
+            }
+            if (isset($row['en_text']) && $row['en_text'] !== '') {
+                $enDict[$row['key']] = $row['en_text'];
+            }
+        }
+    }
 }
 
 $currentName = $idDict['hero.name'] ?? ($enDict['hero.name'] ?? 'Ibe Zisokhi Laia');
@@ -320,7 +359,7 @@ $heroFields = [
             </div>
 
             <!-- Teks Sapaan, Profesi, Deskripsi -->
-            <?php foreach ($heroFields as $k =>$info): ?>
+            <?php foreach ($heroFields as $k => $info): ?>
                 <div class="field-item">
                     <label><?= htmlspecialchars($info['label']) ?></label>
                     <div class="lang-field lang-id">
